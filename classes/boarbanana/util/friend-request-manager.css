@@ -1,0 +1,668 @@
+
+/* ======================================
+   フレンド申請管理
+   ====================================== */
+
+.frm-dialog {
+
+    width: min(600px, calc(100vw - 32px));
+    max-height: 85vh;
+    margin: auto;
+
+    padding: 0;
+
+    color: #c7d5e0;
+    background: #1b2838;
+
+    border: 1px solid #2a475e;
+    border-radius: 14px;
+
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+
+    font-family: inherit;
+
+    overflow-y: auto;
+}
+
+.frm-dialog::backdrop {
+
+    background: rgba(0, 0, 0, 0.72);
+
+    backdrop-filter: blur(3px);
+}
+
+.frm-dialog [hidden],
+.frm-badge[hidden] {
+
+    display: none !important;
+}
+
+
+/* ======================================
+   ヘッダー
+   ====================================== */
+
+.frm-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid #2a475e;
+}
+
+.frm-heading {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.frm-heading-icon {
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #2a475e;
+    color: #66c0f4;
+
+    border-radius: 10px;
+
+    font-size: 20px;
+}
+
+.frm-heading h2 {
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.frm-heading p {
+
+    margin: 5px 0 0;
+
+    color: #8f98a0;
+
+    font-size: 12px;
+}
+
+.frm-close {
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #101822;
+    color: #8f98a0;
+
+    border: 1px solid #2a475e;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.frm-close:hover {
+
+    color: #ffffff;
+    background: #2a475e;
+}
+
+
+/* ======================================
+   申請件数バッジ
+   ====================================== */
+
+.frm-badge {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 22px;
+    height: 22px;
+
+    margin-left: auto;
+    padding: 0 6px;
+
+    color: #ffffff;
+    background: #dc4562;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ======================================
+   タブ
+   ====================================== */
+
+.frm-tabs {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    padding: 18px 24px;
+}
+
+.frm-tab {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-width: 0;
+
+    padding: 12px 8px;
+
+    color: #8f98a0;
+    background: #101822;
+
+    border: 1px solid #2a475e;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.frm-tab:hover {
+
+    color: #ffffff;
+
+    background: #24394d;
+}
+
+.frm-tab.active {
+
+    color: #66c0f4;
+    background: #2a475e;
+
+    border-color: #3d6685;
+}
+
+.frm-tab span {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 21px;
+    height: 21px;
+
+    padding: 0 5px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-radius: 5px;
+
+    font-size: 11px;
+}
+
+
+/* ======================================
+   通知
+   ====================================== */
+
+.frm-notice {
+
+    margin: 0 24px 15px;
+
+    padding: 12px 14px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.frm-notice.success {
+
+    color: #70d9b2;
+
+    background: rgba(48, 160, 120, 0.12);
+
+    border: 1px solid rgba(70, 180, 140, 0.35);
+}
+
+.frm-notice.error {
+
+    color: #ff9ba7;
+
+    background: rgba(220, 69, 98, 0.12);
+
+    border: 1px solid rgba(220, 69, 98, 0.35);
+}
+
+
+/* ======================================
+   一覧
+   ====================================== */
+
+.frm-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-height: 220px;
+    max-height: 45vh;
+
+    padding: 0 24px 20px;
+
+    overflow-y: auto;
+}
+
+.frm-list::-webkit-scrollbar {
+
+    width: 6px;
+}
+
+.frm-list::-webkit-scrollbar-thumb {
+
+    background: #3c5870;
+
+    border-radius: 10px;
+}
+
+.frm-list::-webkit-scrollbar-track {
+
+    background: transparent;
+}
+
+
+/* ======================================
+   ユーザーカード
+   ====================================== */
+
+.frm-user-card {
+
+    padding: 16px;
+
+    background: #101822;
+
+    border: 1px solid #2a475e;
+    border-radius: 10px;
+
+    transition: border-color 0.2s;
+}
+
+.frm-user-card:hover {
+
+    border-color: #3c5870;
+}
+
+.frm-user-row {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.frm-avatar {
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    background: #7860a4;
+
+    border-radius: 9px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    overflow: hidden;
+}
+
+.frm-avatar img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.frm-user-info {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.frm-user-info h3 {
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.frm-username {
+
+    margin: 3px 0;
+
+    color: #8f98a0;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.frm-user-status {
+
+    margin: 5px 0 0;
+
+    color: #66c0f4;
+
+    font-size: 12px;
+}
+
+.frm-date {
+
+    margin: 5px 0 0;
+
+    color: #8f98a0;
+
+    font-size: 11px;
+}
+
+
+/* ======================================
+   操作ボタン
+   ====================================== */
+
+.frm-actions {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+.frm-actions .frm-button {
+
+    flex: 1;
+}
+
+.frm-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 10px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.frm-primary {
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #45baf5,
+        #1a9fff
+    );
+}
+
+.frm-primary:hover {
+
+    background: #55baff;
+}
+
+.frm-secondary {
+
+    color: #c7d5e0;
+
+    background: #1b2838;
+
+    border-color: #2a475e;
+}
+
+.frm-secondary:hover {
+
+    color: #ffffff;
+
+    background: #2a475e;
+}
+
+.frm-danger {
+
+    color: #ff9ba7;
+
+    background: rgba(220, 69, 98, 0.08);
+
+    border-color: rgba(220, 69, 98, 0.4);
+}
+
+.frm-danger:hover {
+
+    color: #ffffff;
+
+    background: #b43d53;
+}
+
+.frm-dialog button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+.frm-dialog button:focus-visible {
+
+    outline: 2px solid #66c0f4;
+
+    outline-offset: 3px;
+}
+
+
+/* ======================================
+   データがない場合
+   ====================================== */
+
+.frm-empty {
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 220px;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+.frm-empty i {
+
+    margin-bottom: 20px;
+
+    color: #66c0f4;
+
+    font-size: 42px;
+
+    opacity: 0.8;
+}
+
+.frm-empty h3 {
+
+    margin: 0 0 10px;
+
+    color: #c7d5e0;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.frm-empty p {
+
+    margin: 0;
+
+    color: #8f98a0;
+
+    font-size: 12px;
+}
+
+
+/* ======================================
+   フッター
+   ====================================== */
+
+.frm-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 16px 24px;
+
+    background: #182330;
+
+    border-top: 1px solid #2a475e;
+}
+
+.frm-footer > span {
+
+    color: #8f98a0;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.2px;
+}
+
+
+/* ======================================
+   スマートフォン対応
+   ====================================== */
+
+@media (max-width: 600px) {
+
+    .frm-header {
+
+        padding: 18px;
+    }
+
+    .frm-heading h2 {
+
+        font-size: 18px;
+    }
+
+    .frm-heading p {
+
+        font-size: 10px;
+    }
+
+    .frm-heading-icon {
+
+        width: 40px;
+        height: 40px;
+    }
+
+    .frm-tabs {
+
+        padding: 14px;
+
+        gap: 5px;
+    }
+
+    .frm-tab {
+
+        font-size: 11px;
+
+        padding: 10px 4px;
+    }
+
+    .frm-list {
+
+        padding: 0 14px 14px;
+    }
+
+    .frm-notice {
+
+        margin: 0 14px 12px;
+    }
+
+    .frm-user-card {
+
+        padding: 12px;
+    }
+
+    .frm-footer {
+
+        padding: 14px;
+    }
+
+    .frm-footer > span {
+
+        font-size: 9px;
+
+        letter-spacing: 0.5px;
+    }
+}
